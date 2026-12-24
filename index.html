@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#310408">
+  <meta name="description" content="A little Christmas wish, just for you. With love from Nate.">
+  <title>Merry Christmas! • A letter from Nate</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%2368070f' width='64' height='64' rx='15'/%3E%3Cpath fill='%23ffe4a2' d='M32 5 20 24H26L15 37H21L10 51H29V58H35V51H54L43 37H49L38 24H44Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Reusable linework for the snowflake, envelope, signature and greeting. -->
+  <svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="ice" d="M0 -24V0 M-4 -20L0 -16L4 -20 M-7 -15L0 -8L7 -15 M0 -8L3.31 -8L5.66 -5.66"/>
+      <g id="snowflake" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#ice"/><use href="#ice" transform="rotate(45)"/>
+        <use href="#ice" transform="rotate(90)"/><use href="#ice" transform="rotate(135)"/>
+        <use href="#ice" transform="rotate(180)"/><use href="#ice" transform="rotate(225)"/>
+        <use href="#ice" transform="rotate(270)"/><use href="#ice" transform="rotate(315)"/>
+      </g>
+      <path id="heart" d="M14 25C12 20 0 14 2 6C4 -2 12 4 13 10C20 -2 30 1 25 10C22 15 16 18 14 25Z"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <linearGradient id="champagne" x1="0" y1="0" x2="0.15" y2="1">
+        <stop stop-color="#ffe7bb"/><stop offset=".46" stop-color="#fff0d2"/><stop offset="1" stop-color="#f3ca93"/>
+      </linearGradient>
+      <!-- Bespoke thin and thick strokes keep the title sharp at any screen size. -->
+      <path id="M" d="M0 100V0H6.7L23.7 87L40.5 0H47V100H40.5V6.5L22.35 100H19.85L1.2 5.5V100Z"/>
+      <path id="E" d="M0 0H26V1.1H6.5V49.2H23V50.2H6.5V98.9H26V100H0Z"/>
+      <path id="R" fill-rule="evenodd" d="M0 0H12C25 0 31 8 31 24.5C31 39.6 25.6 47.1 16.2 49.5C28.8 51.6 30 61 30.5 78C30.8 89 31 96 33.5 100H26C24.3 94.5 24.1 87.8 23.8 77.8C23.4 60.3 22.6 50.2 12 50.2H6.6V100H0ZM6.6 1V49.15H12C21 49.15 24 42 24 24.6C24 7.4 21.3 1 12 1Z"/>
+      <path id="Y" d="M0 0H7L18.9 52L32 0H33.3L19.6 54.4V100H13V54.4Z"/>
+      <path id="C" d="M31 7.5C27 1 23.1 -.9 18.3 -.9C5 -.9 0 19.5 0 50C0 83 5.7 100.9 18.4 100.9C25 100.9 29.5 95.6 32 89L30.9 88.5C28.2 95.4 24 99.7 18.6 99.7C9 99.7 7 82 7 50C7 20 9 .3 18.4 .3C23 .3 26.8 3.1 29.7 8.2Z"/>
+      <path id="H" d="M0 0H6.5V48.9H25V0H31.5V100H25V50H6.5V100H0Z"/>
+      <path id="I" d="M0 0H6.5V100H0Z"/>
+      <path id="S" d="M26.8 7.7C24.5 3.8 21.2 -.9 15.3 -.9C6.3 -.9 1 9 1 21.3C1 42.8 23.4 65 23.4 84C23.4 94 19.4 99.8 13.5 99.8C8.5 99.8 3.4 95.3 .6 89L-.55 89.5C2.5 96.8 7.9 100.9 13.5 100.9C23 100.9 28.8 90.8 28.8 78C28.8 55.5 6.4 32.2 6.4 15.4C6.4 5.4 10.4 .3 15.4 .3C20.2 .3 23.6 4.1 25.7 8.3Z"/>
+      <path id="T" d="M0 0H31.5V1.1H19V100H12.5V1.1H0Z"/>
+      <path id="A" fill-rule="evenodd" d="M0 100L15.3 0H18.3L34 100H27.1L22.2 68.5H6.1L1.3 100ZM6.3 67.4H22L14.1 16Z"/>
+      <path id="bang" d="M.7 0H7.5L5 78H3.2ZM8.2 95A4.1 5.5 0 1 1 0 95A4.1 5.5 0 1 1 8.2 95"/>
+    </defs>
+  </svg>
+
+  <main class="scene">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <header>
+      <div class="mark">
+        <svg viewBox="-26 -26 52 52" aria-hidden="true"><use href="#snowflake"/></svg>Noël
+      </div>
+      <button id="motion" type="button" aria-label="Pause snowfall">
+        <span>Snowfall</span>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path class="pause" d="M17 15V25M23 15V25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="play" d="M16.5 13.9L26 20L16.5 26.1Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </header>
+
+    <h1>
+      <span class="sr-only">Merry Christmas!</span>
+      <svg class="merry" viewBox="0 -1 190.3 102" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="url(#champagne)">
+          <use href="#M"/><use href="#E" x="54"/><use href="#R" x="87"/>
+          <use href="#R" x="125"/><use href="#Y" x="157"/>
+        </g>
+      </svg>
+      <svg class="christmas" viewBox="0 -1 331.5 102" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="url(#champagne)">
+          <use href="#C"/><use href="#H" x="39"/><use href="#R" x="78"/>
+          <use href="#I" x="117"/><use href="#S" x="130"/><use href="#T" x="164"/>
+          <use href="#M" x="201"/><use href="#A" x="253"/><use href="#S" x="291"/>
+          <use href="#bang" x="323"/>
+        </g>
+      </svg>
+    </h1>
+
+    <div class="tree" aria-hidden="true">
+      <div class="aureole"></div>
+      <img src="assets/tree.webp" width="1122" height="1402" alt="" fetchpriority="high" draggable="false">
+      <canvas id="light"></canvas>
+    </div>
+
+    <div class="dedication">
+      <p>A little Christmas wish, <br>just for you.</p>
+      <div class="signed">– Nate <svg viewBox="0 0 28 28" aria-hidden="true"><use href="#heart"/></svg></div>
+    </div>
+
+    <button class="open" id="open" type="button" aria-haspopup="dialog" aria-controls="letter">
+      <span class="halo" aria-hidden="true">
+        <span class="orbits"></span>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="6" width="27" height="20" rx="2.6"/>
+          <path d="M3.1 7.4L14 16.5Q16 18.2 18 16.5L28.9 7.4M3.5 24.4L12.3 15.3M28.5 24.4L19.7 15.3"/>
+        </svg>
+      </span>
+      <span class="action">Open your <br>letter</span>
+    </button>
+  </main>
+
+  <dialog id="letter" aria-labelledby="salutation">
+    <div class="reveal">
+      <div class="envelope" aria-hidden="true">
+        <div class="flap"></div>
+        <div class="insert"></div>
+        <div class="folds"></div>
+        <div class="seal"><svg viewBox="-26 -26 52 52"><use href="#snowflake"/></svg></div>
+      </div>
+      <div class="note">
+      <article class="paper">
+        <div class="stationery">
+          <div class="grain"></div>
+          <svg class="holly" viewBox="0 0 116 50" aria-hidden="true">
+            <g id="leaf">
+              <path fill="#355b45" d="M56 35Q46 37 40 44Q35 34 23 37Q23 26 6 19Q23 17 26 8Q32 18 43 13Q42 24 56 35Z"/>
+              <path d="M56 35Q30 24 6 19M23 23L28 17M34 26L29 32M44 30L39 22" fill="none" stroke="#c8ab64" stroke-width="1.2"/>
+            </g>
+            <use href="#leaf" transform="translate(116 0) scale(-1 1)"/>
+            <g fill="#a02122"><circle cx="52" cy="26" r="6"/><circle cx="64" cy="26" r="6"/><circle cx="58" cy="36" r="6.4"/></g>
+            <g fill="#fedfa5"><circle cx="50" cy="24" r="1.5"/><circle cx="62" cy="24" r="1.5"/><circle cx="56" cy="34" r="1.5"/></g>
+          </svg>
+          <!-- Edit your message here. -->
+          <h2 id="salutation">Merry Christmas <span>my dear friend,</span></h2>
+          <p>I hope you are doing well. I have a small gift for you. Right now I might not be able to give it to you but when the opportunity comes, you will receive it.</p>
+          <p>I'm always here for you and enjoy the holidays :)</p>
+          <p>That's all love lots!</p>
+          <div class="signed">-Nate <svg viewBox="0 0 28 28" aria-hidden="true"><use href="#heart"/></svg></div>
+        </div>
+        <button id="close" autofocus type="button" aria-label="Close letter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg>
+        </button>
+      </article>
+      </div>
+      <button type="button" id="gift" aria-haspopup="dialog" aria-controls="photo" aria-label="Enlarge your gift photo">
+        <img id="snapshot" src="assets/gift.webp" alt="A white duck building-block keychain with a pink bow and its purple BRICKS box" width="1170" height="1277">
+        <span class="caption">For you <svg viewBox="0 0 28 28" aria-hidden="true"><use href="#heart"/></svg></span>
+        <svg class="zoom" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.2"/><path d="M16 16L22 22M7 10H13M10 7V13"/>
+        </svg>
+        <svg class="bow" viewBox="0 0 170 90" aria-hidden="true">
+          <defs>
+            <linearGradient id="velvet" x1="0" y1="0" x2=".15" y2="1">
+              <stop stop-color="#61000e"/><stop offset=".23" stop-color="#d42131"/><stop offset=".55" stop-color="#ac061c"/><stop offset="1" stop-color="#6e0213"/>
+            </linearGradient>
+            <linearGradient id="knot">
+              <stop stop-color="#700017"/><stop offset=".43" stop-color="#ed3941"/><stop offset="1" stop-color="#820117"/>
+            </linearGradient>
+            <g id="loop">
+              <path fill="url(#velvet)" d="M85 36Q68 72 13 85L22 67L4 61Q48 56 76 31Z"/>
+              <path fill="url(#velvet)" stroke="#81051b" d="M82 36C45 -9 24 -2 18 12C10 30 8 56 26 57C39 58 68 47 82 39Z"/>
+              <path fill="#730014" d="M80 39Q18 13 17 45Q16 68 80 39"/>
+              <path fill="#cc1d2e" d="M79 39Q25 59 19 46Q23 27 79 39"/>
+              <path fill="none" stroke="#ff956c" stroke-width="1.2" d="M18 16Q30 -12 76 31M26 55Q38 58 72 43"/>
+            </g>
+          </defs>
+          <use href="#loop"/><use href="#loop" transform="translate(170 0) scale(-1 1)"/>
+          <rect x="73" y="24" width="24" height="25" rx="7" fill="url(#knot)" stroke="#7d0014"/>
+        </svg>
+      </button>
+    </div>
+  </dialog>
+  <dialog id="photo" aria-label="Your Christmas gift">
+    <img alt="Full photo of the duck keychain and its BRICKS box">
+    <button type="button" autofocus aria-label="Close gift photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg>
+    </button>
+  </dialog>
+</body>
+</html>
